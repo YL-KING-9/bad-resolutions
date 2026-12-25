@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1530" />
+    <meta
+      name="description"
+      content="A New Year's resolution game. Pin a promise, share your fridge, and open friends' sealed notes at midnight."
+    />
+    <title>Bad Resolutions</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div class="backdrop" id="backdrop" aria-hidden="true">
+        <div class="backdrop-layer is-active" data-backdrop-layer>
+          <img class="backdrop-img" alt="" src="/backdrops/snowy-night.svg" />
+        </div>
+        <div class="backdrop-layer" data-backdrop-layer>
+          <img class="backdrop-img" alt="" src="/backdrops/snowy-night.svg" />
+        </div>
+        <div class="backdrop-scrim"></div>
+      </div>
+
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+      <header class="topbar">
+        <div class="topbar-inner">
+          <nav class="game-nav" aria-label="Your fridge">
+            <a class="my-fridge-link" id="my-fridge-link" href="/" data-link hidden>My fridge</a>
+          </nav>
+          <nav class="topbar-right" id="topbar" aria-label="Account and preferences"></nav>
+        </div>
+      </header>
+      <main id="view" class="view" tabindex="-1"></main>
+
+
+      <div id="decor-root"></div>
+      <div id="modal-root"></div>
+      <div id="toast-root" class="toast-root" role="status" aria-live="polite" aria-atomic="false"></div>
+
+      <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+      <noscript>
+        <p class="noscript">Enable JavaScript to play Bad Resolutions.</p>
+      </noscript>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

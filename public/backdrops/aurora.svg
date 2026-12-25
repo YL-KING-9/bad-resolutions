@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+
+  </defs>
+
+  <rect width="1600" height="1000" fill="#10243c"/>
+
+  <!-- stars -->
+  <g fill="#f0fbff">
+    <circle cx="90" cy="70" r="2" opacity=".8"/><circle cx="230" cy="140" r="1.5" opacity=".6"/><circle cx="340" cy="60" r="2.3" opacity=".85"/>
+    <circle cx="480" cy="180" r="1.4" opacity=".55"/><circle cx="620" cy="80" r="2" opacity=".75"/><circle cx="770" cy="150" r="1.6" opacity=".6"/>
+    <circle cx="910" cy="52" r="2.2" opacity=".85"/><circle cx="1050" cy="120" r="1.5" opacity=".55"/><circle cx="1190" cy="70" r="2" opacity=".8"/>
+    <circle cx="1320" cy="160" r="1.6" opacity=".55"/><circle cx="1450" cy="92" r="2.4" opacity=".8"/><circle cx="1540" cy="210" r="1.5" opacity=".5"/>
+    <circle cx="180" cy="260" r="1.6" opacity=".45"/><circle cx="420" cy="300" r="1.4" opacity=".4"/><circle cx="700" cy="270" r="1.8" opacity=".5"/>
+    <circle cx="990" cy="300" r="1.5" opacity=".4"/><circle cx="1260" cy="280" r="1.6" opacity=".45"/><circle cx="1500" cy="340" r="1.8" opacity=".4"/>
+  </g>
+
+  <!-- aurora curtains: vertical streaks + soft ribbons -->
+  <g opacity=".85">
+    <path d="M-80 390C140 150 350 100 560 210c210 110 360 40 520-70 160-110 360-80 620 110v190c-260-150-450-160-610-60-190 118-360 160-580 60C300 330 120 380-80 560z" fill="#367779"/>
+    <path d="M-40 240C180 80 360 60 520 140c170 84 300 40 470-60 170-100 390-60 650 100v130c-250-110-430-100-600 10-180 116-360 140-560 70C260 220 100 280-40 400z" fill="#504780" opacity=".8"/>
+    <path d="M880 390c140-110 280-170 430-120 130 44 220 20 350-70v240c-150 60-280 50-400-10-130-64-250-50-380 20z" fill="#305665" opacity=".9"/>
+  </g>
+  <g opacity=".5">
+    <path d="M290 300c20-130 50-200 80-240 8 90-8 190-20 260zM420 270c20-120 50-190 86-230 4 90-16 180-36 250zM560 280c28-110 56-170 96-200 0 80-26 160-52 220zM1180 210c20-100 48-160 80-190 0 84-20 150-42 210zM1320 240c20-100 46-160 80-190 2 84-18 150-42 210z" fill="#c6ffe8"/>
+  </g>
+  <!-- horizon glow -->
+
+  <!-- far mountains -->
+  <path d="M0 600l150-170 110 80 170-200 150 150 110-70 160 170 150-120 130 100 140-160 150 150 130-80 140 150H0z" fill="#293f62" opacity=".85"/>
+  <!-- mid mountains with snow caps -->
+  <path d="M0 680L180 480l86 92 94-120 110 130 80-58 130 150 100-70 112 96 98-122 128 122 106-84 150 138 60-50 166 114v152H0z" fill="#1a324e"/>
+  <g fill="#f2f9fd" opacity=".9">
+    <path d="M180 480l48 51-26-10-22 24-20-20-16 12z"/>
+    <path d="M360 452l40 47-24-10-16 20-22-24-12 8z"/>
+    <path d="M1020 556l42 52-28-12-20 22-18-18-18 10z"/>
+    <path d="M1468 640l60 55-32-10-28 26-28-26-22 12z"/>
+  </g>
+  <g fill="#0e2639" opacity=".4">
+    <path d="M620 590l100-70 112 96 98-122 128 122-80 40-90-50-90 44-60-30-70 20z"/>
+  </g>
+
+  <!-- lake / fjord -->
+  <rect x="0" y="698" width="1600" height="184" fill="#254d63"/>
+  <g stroke="#8fe9cf" opacity=".3" stroke-linecap="round">
+    <path d="M260 740h160M620 760h250M980 736h180M1300 776h140M420 800h190M1080 812h160" stroke-width="3"/>
+  </g>
+  <g stroke="#d8f6ff" opacity=".2" stroke-linecap="round">
+    <path d="M120 756h90M760 790h120M1400 742h90M880 836h150M540 824h90" stroke-width="2"/>
+  </g>
+  <!-- reflection of aurora -->
+  <g opacity=".28">
+    <path d="M300 704c120-30 240 20 380 8 160-14 260-50 420-24 140 22 260 12 400-24v134c-160 26-300 30-430 8-150-24-260 16-410 14-130-2-240-40-360-26z" fill="#5cf0c4"/>
+  </g>
+
+  <!-- snowy foreground bank -->
+  <path d="M0 846c190-38 330-8 520 20 190 28 340 8 560-26 200-32 360-36 520 6v154H0z" fill="#b1c9d9"/>
+  <path d="M0 900c250-26 400 14 640 24 220 10 380-30 600-36 160-4 280 8 360 22v90H0z" fill="#e9f5fb" opacity=".72"/>
+
+  <!-- foreground pines -->
+  <g fill="#07131f">
+    <path d="M10 1000L140 546l32 88 38-120 44 140 38-96 96 260 44-124 36 138 54-98 114 260z"/>
+    <path d="M1280 1000l70-240 30 74 38-106 40 124 34-86 88 234z"/>
+  </g>
+  <g fill="#d8eff9" opacity=".7">
+    <path d="M140 546l32 88 14-42 14 60-28 12-16-18zM254 634l44 140 16-42 12 62-30 14-22-30z"/>
+    <path d="M1350 760l30 74 14-38 12 56-28 14-16-22zM1498 766l40 124 14-40 12 58-30 14-24-32z"/>
+  </g>
+  <g fill="#0a1b2b">
+    <path d="M560 860l28-70 20 50 16-38 34 68zM980 850l24-60 18 42 14-32 30 58z"/>
+  </g>
+
+  <!-- lone cabin silhouette on the right bank with warm light -->
+  <g transform="translate(1120 786)">
+    <rect x="20" y="26" width="56" height="34" fill="#0d1c2b"/>
+    <path d="M10 30L48 2l38 28z" fill="#dceefb"/>
+    <rect x="38" y="36" width="14" height="14" fill="#ffd27d"/>
+    <rect x="62" y="8" width="9" height="18" fill="#0d1c2b"/>
+    <g fill="#dceefb" opacity=".25"><circle cx="68" cy="-6" r="9"/><circle cx="82" cy="-24" r="13"/></g>
+  </g>
+  <!-- shooting star -->
+  <path d="M1180 90L1320 130" stroke="#e9fbff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <path d="M1180 90L1080 64" stroke="#e9fbff" stroke-width="1.5" stroke-linecap="round" opacity=".25"/>
+
+</svg>

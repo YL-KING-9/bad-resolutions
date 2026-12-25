@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+
+    <clipPath id="windowClip"><rect x="430" y="150" width="740" height="560" rx="14"/></clipPath>
+    <pattern id="planks" width="160" height="1000" patternUnits="userSpaceOnUse">
+      <rect width="160" height="1000" fill="none"/>
+      <path d="M0 0v1000" stroke="#1e110f" stroke-opacity=".35" stroke-width="3"/>
+      <path d="M4 0v1000" stroke="#9b6a48" stroke-opacity=".15" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- wall -->
+  <rect width="1600" height="1000" fill="#603d32"/>
+  <rect width="1600" height="1000" fill="url(#planks)"/>
+
+  <!-- ceiling beams -->
+  <rect x="0" y="0" width="1600" height="56" fill="#241411"/>
+  <g fill="#392721">
+    <rect x="70" y="0" width="52" height="120"/><rect x="370" y="0" width="44" height="84"/>
+    <rect x="1210" y="0" width="44" height="84"/><rect x="1480" y="0" width="52" height="120"/>
+  </g>
+
+  <!-- big snowy window -->
+  <g>
+    <rect x="404" y="122" width="792" height="618" rx="24" fill="#2a1712" stroke="#130b09" stroke-width="10"/>
+    <rect x="420" y="140" width="760" height="580" rx="12" fill="#1c2f50"/>
+    <g clip-path="url(#windowClip)">
+      <!-- moon & stars -->
+      <circle cx="1010" cy="230" r="120" fill="#f7e9c4" opacity=".12"/>
+      <circle cx="1010" cy="230" r="42" fill="#fff4d2"/>
+      <g fill="#fff" opacity=".8">
+        <circle cx="500" cy="200" r="2.4"/><circle cx="580" cy="260" r="1.8"/><circle cx="690" cy="180" r="2"/>
+        <circle cx="880" cy="210" r="1.6"/><circle cx="1110" cy="190" r="2.2"/><circle cx="1070" cy="320" r="1.6"/>
+        <circle cx="640" cy="320" r="1.5"/><circle cx="480" cy="340" r="1.8"/>
+      </g>
+      <!-- distant hills -->
+      <path d="M420 560c130-80 240-60 350-10 100 45 200-50 330-60 60-5 100 15 120 35v200H420z" fill="#8faed4" opacity=".6"/>
+      <path d="M420 640c140-64 250-30 360 6 120 40 250-46 400-30v110H420z" fill="#b1c4dd"/>
+      <!-- pines -->
+      <g fill="#12213d">
+        <path d="M560 650l52-150 38 92 30-64 58 122z"/>
+        <path d="M760 668l42-120 32 70 28-52 48 102z"/>
+        <path d="M1040 648l48-132 34 82 28-58 52 108z"/>
+      </g>
+      <g fill="#e9f3ff" opacity=".8">
+        <path d="M560 650l52-150 12 30-26 10 20 24-24 12 22 26z"/>
+        <path d="M1040 648l48-132 10 26-24 10 18 22-22 12 20 26z"/>
+      </g>
+      <!-- tiny distant cabin -->
+      <g transform="translate(870 566)">
+        <rect x="24" y="34" width="52" height="36" fill="#2c1b20"/>
+        <path d="M14 38L50 12l36 26z" fill="#f0f6ff"/>
+        <rect x="38" y="46" width="14" height="14" fill="#ffd481"/>
+        <rect x="62" y="16" width="8" height="16" fill="#2c1b20"/>
+      </g>
+      <!-- snowflakes on glass -->
+      <g fill="#ffffff" opacity=".85">
+        <circle cx="470" cy="190" r="5"/><circle cx="530" cy="430" r="4"/><circle cx="620" cy="260" r="3"/><circle cx="720" cy="520" r="4.5"/>
+        <circle cx="800" cy="340" r="3"/><circle cx="870" cy="460" r="5"/><circle cx="930" cy="300" r="3"/><circle cx="1080" cy="420" r="4.5"/>
+        <circle cx="1130" cy="250" r="3.5"/><circle cx="990" cy="560" r="4"/><circle cx="560" cy="600" r="3.5"/><circle cx="690" cy="390" r="2.5"/>
+      </g>
+      <g stroke="#dcecff" stroke-width="3" stroke-linecap="round" opacity=".55">
+        <path d="M1118 586l22 22M1140 586l-22 22M1130 580v34"/>
+        <path d="M486 456l22 22M508 456l-22 22M498 450v34"/>
+      </g>
+      <!-- window frost on edges -->
+      <path d="M420 140h90c-30 40-62 70-90 84zM420 650c30-100 80-170 160-230v300z" fill="#bfe0ff" opacity=".2"/>
+      <path d="M1180 720h-100c40-60 72-110 100-140z" fill="#bfe0ff" opacity=".2"/>
+    </g>
+    <!-- mullions -->
+    <g fill="#341b14" stroke="#160c09" stroke-width="5">
+      <rect x="674" y="140" width="24" height="580"/>
+      <rect x="900" y="140" width="24" height="580"/>
+      <rect x="420" y="416" width="760" height="26"/>
+    </g>
+    <g fill="#b97f55" opacity=".5">
+      <rect x="678" y="146" width="5" height="568"/><rect x="904" y="146" width="5" height="568"/>
+    </g>
+    <!-- snow on sill -->
+    <path d="M380 712c70-20 140-10 210 2 130 20 320 20 440 0 80-12 140-12 190-2v34H380z" fill="#f1f7ff"/>
+    <path d="M380 738c100-12 180-6 260 2 160 16 320 12 420 0 50-6 110-8 160 0v22H380z" fill="#9fb9d8" opacity=".85"/>
+    <rect x="360" y="756" width="880" height="30" rx="8" fill="#3a2018" stroke="#170d0a" stroke-width="7"/>
+    <!-- wreath on window -->
+    <g transform="translate(800 250)">
+      <circle cx="0" cy="0" r="64" fill="none" stroke="#1c5e44" stroke-width="26"/>
+      <circle cx="0" cy="0" r="64" fill="none" stroke="#3b9a6f" stroke-width="12" stroke-dasharray="6 12" stroke-linecap="round"/>
+      <g fill="#e84858"><circle cx="-40" cy="-44" r="7"/><circle cx="32" cy="-54" r="6"/><circle cx="50" cy="32" r="7"/><circle cx="-48" cy="34" r="6"/><circle cx="0" cy="62" r="6"/></g>
+      <path d="M-24 62c10 14 18 26 24 40 6-14 14-26 24-40z" fill="#e84858" stroke="#9e2636" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="0" cy="68" r="11" fill="#f5c24c" stroke="#9c6a12" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- warm glow around the room -->
+
+  <!-- string lights across the top -->
+  <path d="M0 96C240 230 430 60 620 112c220 60 350 128 560 44 160-64 290-74 420-20" fill="none" stroke="#1a0e0c" stroke-width="4"/>
+  <g>
+    <!-- glows -->
+    <g opacity=".75">
+      <circle cx="120" cy="136" r="26" fill="#ffcf6b"/><circle cx="250" cy="164" r="26" fill="#ff8f7e"/><circle cx="390" cy="128" r="26" fill="#8fe3c1"/>
+      <circle cx="540" cy="94" r="26" fill="#ffe07e"/><circle cx="1500" cy="86" r="26" fill="#ffcf6b"/><circle cx="1370" cy="140" r="26" fill="#ff8f7e"/>
+      <circle cx="1230" cy="162" r="26" fill="#8fe3c1"/><circle cx="1090" cy="150" r="26" fill="#ffe07e"/>
+    </g>
+    <g>
+      <g transform="translate(120 132)"><path d="M-9-10h18c0 12 4 18 4 28 0 8-6 14-13 14S7 38 7 30c0-10 4-16 4-28z" fill="#ffe4a1" stroke="#5b3a17" stroke-width="3"/><rect x="-7" y="-15" width="14" height="7" rx="2" fill="#3a2314"/></g>
+      <g transform="translate(250 160)"><path d="M-9-10h18c0 12 4 18 4 28 0 8-6 14-13 14S7 38 7 30c0-10 4-16 4-28z" fill="#ffb1a4" stroke="#5b3a17" stroke-width="3"/><rect x="-7" y="-15" width="14" height="7" rx="2" fill="#3a2314"/></g>
+      <g transform="translate(390 124)"><path d="M-9-10h18c0 12 4 18 4 28 0 8-6 14-13 14S7 38 7 30c0-10 4-16 4-28z" fill="#b6f0da" stroke="#5b3a17" stroke-width="3"/><rect x="-7" y="-15" width="14" height="7" rx="2" fill="#3a2314"/></g>
+      <g transform="translate(540 92)"><path d="M-9-10h18c0 12 4 18 4 28 0 8-6 14-13 14S7 38 7 30c0-10 4-16 4-28z" fill="#ffecad" stroke="#5b3a17" stroke-width="3"/><rect x="-7" y="-15" width="14" height="7" rx="2" fill="#3a2314"/></g>
+      <g transform="translate(1090 146)"><path d="M-9-10h18c0 12 4 18 4 28 0 8-6 14-13 14S7 38 7 30c0-10 4-16 4-28z" fill="#ffecad" stroke="#5b3a17" stroke-width="3"/><rect x="-7" y="-15" width="14" height="7" rx="2" fill="#3a2314"/></g>
+      <g transform="translate(1230 160)"><path d="M-9-10h18c0 12 4 18 4 28 0 8-6 14-13 14S7 38 7 30c0-10 4-16 4-28z" fill="#b6f0da" stroke="#5b3a17" stroke-width="3"/><rect x="-7" y="-15" width="14" height="7" rx="2" fill="#3a2314"/></g>
+      <g transform="translate(1370 138)"><path d="M-9-10h18c0 12 4 18 4 28 0 8-6 14-13 14S7 38 7 30c0-10 4-16 4-28z" fill="#ffb1a4" stroke="#5b3a17" stroke-width="3"/><rect x="-7" y="-15" width="14" height="7" rx="2" fill="#3a2314"/></g>
+      <g transform="translate(1500 84)"><path d="M-9-10h18c0 12 4 18 4 28 0 8-6 14-13 14S7 38 7 30c0-10 4-16 4-28z" fill="#ffe4a1" stroke="#5b3a17" stroke-width="3"/><rect x="-7" y="-15" width="14" height="7" rx="2" fill="#3a2314"/></g>
+    </g>
+  </g>
+
+  <!-- left wall: shelf with books, mugs & candle -->
+  <g>
+    <rect x="52" y="330" width="300" height="22" rx="6" fill="#3b2118" stroke="#170d0a" stroke-width="6"/>
+    <g stroke="#170d0a" stroke-width="5">
+      <rect x="80" y="256" width="24" height="74" rx="3" fill="#c9584f"/><rect x="106" y="242" width="28" height="88" rx="3" fill="#e0b25c"/>
+      <rect x="136" y="266" width="22" height="64" rx="3" fill="#6f9b8a"/><rect x="160" y="250" width="26" height="80" rx="3" fill="#8d6aa8"/>
+      <rect x="188" y="270" width="20" height="60" rx="3" fill="#d88a63"/>
+    </g>
+    <g transform="translate(252 278)">
+      <rect x="0" y="10" width="54" height="42" rx="8" fill="#ead9c7" stroke="#3a2018" stroke-width="5"/>
+      <path d="M54 20h12c14 0 14 22 0 22H54" fill="none" stroke="#3a2018" stroke-width="6"/>
+      <path d="M16 6c0-10 8-10 8-18M32 6c0-10 8-10 8-18" stroke="#f4e3d3" stroke-width="4" stroke-linecap="round" opacity=".55" fill="none"/>
+      <path d="M10 24c10 6 24 6 34 0" stroke="#c65f4e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- snowy window reflection side -->
+    <rect x="60" y="444" width="286" height="22" rx="6" fill="#3b2118" stroke="#170d0a" stroke-width="6"/>
+    <g transform="translate(96 392)">
+      <rect x="0" y="18" width="34" height="34" rx="5" fill="#f2b65c" stroke="#3a2018" stroke-width="5"/>
+      <path d="M17 18c-8-14-2-26 0-34 2 8 8 20 0 34z" fill="#ffd87e" stroke="#a15d15" stroke-width="3"/>
+    </g>
+    <g transform="translate(170 400)">
+      <rect x="0" y="4" width="52" height="46" rx="9" fill="#f4eadf" stroke="#3a2018" stroke-width="5"/>
+      <path d="M0 18h52" stroke="#3a2018" stroke-width="4"/>
+      <path d="M17 4c0-8 6-8 6-14M31 4c0-8 6-8 6-14" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".55" fill="none"/>
+    </g>
+    <g transform="translate(258 412)">
+      <path d="M8 0h44l-6 44H14z" fill="#8e3b3a" stroke="#3a2018" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M14 14h32M12 28h36" stroke="#f2c39c" stroke-width="3" opacity=".6"/>
+      <path d="M18-6c8 8 18 8 26 0" fill="none" stroke="#6aa27e" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- right side: tall shelf + lamp + gifts -->
+  <g>
+    <rect x="1300" y="234" width="240" height="760" rx="10" fill="#2d1914" opacity=".85"/>
+    <g fill="#3b2118" stroke="#170d0a" stroke-width="6">
+      <rect x="1284" y="336" width="272" height="20" rx="5"/><rect x="1284" y="546" width="272" height="20" rx="5"/><rect x="1284" y="756" width="272" height="20" rx="5"/>
+    </g>
+    <!-- pots on top shelf -->
+    <g transform="translate(1330 246)">
+      <path d="M6 32h48l-6 50H12z" fill="#b65b46" stroke="#3a2018" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M30 32c-12-10-16-28-10-44 8 10 16 14 18 28 6-10 14-12 22-24 2 18-8 34-30 40z" fill="#4f9a73" stroke="#173b2b" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(1436 262)">
+      <rect x="0" y="18" width="52" height="52" rx="8" fill="#d9b068" stroke="#3a2018" stroke-width="5"/>
+      <path d="M10 18c0-14 12-22 26-22" fill="none" stroke="#3a2018" stroke-width="6" stroke-linecap="round"/>
+      <path d="M8 36h36" stroke="#7d4a20" stroke-width="3" opacity=".6"/>
+    </g>
+    <!-- lamp on second shelf -->
+    <g transform="translate(1360 474)">
+      <path d="M30 44L52 0h36l22 44z" fill="#f4c36f" stroke="#3a2018" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="66" y="44" width="8" height="48" fill="#3a2018"/>
+      <rect x="44" y="90" width="52" height="10" rx="5" fill="#3a2018"/>
+    </g>
+    <!-- books & small frame on third shelf -->
+    <g transform="translate(1310 560)">
+      <rect x="0" y="0" width="24" height="82" rx="3" fill="#688fa8" stroke="#170d0a" stroke-width="5"/>
+      <rect x="26" y="14" width="26" height="68" rx="3" fill="#c85a52" stroke="#170d0a" stroke-width="5"/>
+      <rect x="54" y="6" width="22" height="76" rx="3" fill="#d8ae61" stroke="#170d0a" stroke-width="5"/>
+      <rect x="96" y="20" width="72" height="62" rx="4" fill="#e8d9c3" stroke="#170d0a" stroke-width="5"/>
+      <path d="M108 66l16-20 14 12 10-16 12 24z" fill="#7b9f8a"/>
+      <circle cx="112" cy="38" r="6" fill="#e0a85a"/>
+    </g>
+    <!-- gift boxes bottom -->
+    <g transform="translate(1318 790)">
+      <rect x="0" y="20" width="72" height="60" rx="6" fill="#a43a45" stroke="#170d0a" stroke-width="5"/>
+      <rect x="28" y="20" width="16" height="60" fill="#f0cb7b" stroke="#170d0a" stroke-width="3"/>
+      <path d="M36 20c-12-16-26-12-24 0M36 20c12-16 26-12 24 0" fill="none" stroke="#f0cb7b" stroke-width="7" stroke-linecap="round"/>
+      <rect x="86" y="38" width="64" height="42" rx="6" fill="#487d6e" stroke="#170d0a" stroke-width="5"/>
+      <rect x="110" y="38" width="14" height="42" fill="#f0cb7b" stroke="#170d0a" stroke-width="3"/>
+      <path d="M117 38c-10-12-20-8-18 0M117 38c10-12 20-8 18 0" fill="none" stroke="#f0cb7b" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1470 466)">
+      <rect x="0" y="28" width="64" height="52" rx="7" fill="#c26a4a" stroke="#170d0a" stroke-width="5"/>
+      <path d="M32 28c-14-14-26-10-24 2M32 28c14-14 26-10 24 2" fill="none" stroke="#f4de9e" stroke-width="7" stroke-linecap="round"/>
+      <rect x="27" y="28" width="12" height="52" fill="#f4de9e"/>
+    </g>
+  </g>
+
+  <!-- wooden floor & rug -->
+  <rect x="0" y="870" width="1600" height="130" fill="#241412"/>
+  <path d="M0 870h1600" stroke="#170d0a" stroke-width="8"/>
+  <g stroke="#3a211a" stroke-width="4" opacity=".7">
+    <path d="M0 920h1600M0 968h1600M220 870v130M520 870v130M860 870v130M1180 870v130M1450 870v130"/>
+  </g>
+  <ellipse cx="800" cy="930" rx="430" ry="54" fill="#5f2626" opacity=".72"/>
+  <ellipse cx="800" cy="930" rx="360" ry="40" fill="none" stroke="#c08a55" stroke-width="7" opacity=".5"/>
+  <ellipse cx="800" cy="930" rx="290" ry="28" fill="none" stroke="#c08a55" stroke-width="4" opacity=".35"/>
+
+  <!-- foreground warm vignette -->
+</svg>

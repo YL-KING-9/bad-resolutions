@@ -1,0 +1,605 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function profilePath(uid) { return /databases/$(database)/documents/profiles/$(uid); }
+    function slugPath(slug) { return /databases/$(database)/documents/slugs/$(slug); }
+    function boardPath(uid) { return /databases/$(database)/documents/boards/$(uid); }
+    function secretPath(uid) { return /databases/$(database)/documents/secrets/$(uid); }
+    function slugKey(slug) { return 'slug-' + slug; }
+    function active(uid) {
+      return exists(profilePath(uid)) && !get(profilePath(uid)).data.get('deleted', false);
+    }
+    function deleting(uid) {
+      return owner(uid) && active(uid) && getAfter(profilePath(uid)).data.get('deleted', false) == true;
+    }
+    function text(value, max) {
+      return value is string && value.size() >= 1 && value.size() <= max && value.matches('(?s).*\\S.*');
+    }
+    function numberIn(value, min, max) {
+      return value is number && value >= min && value <= max;
+    }
+    function fields(data, names) { return data.keys().hasAll(names) && data.keys().hasOnly(names); }
+
+    function validMagnets(value) {
+      // Validate all 24 entries within the Rules expression limit.
+      return value is string && value.size() <= 800 && value.matches(
+        '^((snowflake|gingerbread|candy-cane|star|tree|bell|gift|holly|santa-hat|reindeer|mitten|letter-a):' +
+        '(([0-8]?[0-9]|9[01])[.][0-9]{2}|92[.]00):(([0-8]?[0-9]|9[0-5])[.][0-9]{2}|96[.]00);){0,24}$');
+    }
+
+    function unlockMillis(timezone) {
+      let region = timezone.split('/')[0];
+      return
+        region == "Africa" ? {
+          "Africa/Abidjan": 1798761600000,
+          "Africa/Accra": 1798761600000,
+          "Africa/Addis_Ababa": 1798750800000,
+          "Africa/Algiers": 1798758000000,
+          "Africa/Asmera": 1798750800000,
+          "Africa/Bamako": 1798761600000,
+          "Africa/Bangui": 1798758000000,
+          "Africa/Banjul": 1798761600000,
+          "Africa/Bissau": 1798761600000,
+          "Africa/Blantyre": 1798754400000,
+          "Africa/Brazzaville": 1798758000000,
+          "Africa/Bujumbura": 1798754400000,
+          "Africa/Cairo": 1798754400000,
+          "Africa/Casablanca": 1798761600000,
+          "Africa/Ceuta": 1798758000000,
+          "Africa/Conakry": 1798761600000,
+          "Africa/Dakar": 1798761600000,
+          "Africa/Dar_es_Salaam": 1798750800000,
+          "Africa/Djibouti": 1798750800000,
+          "Africa/Douala": 1798758000000,
+          "Africa/El_Aaiun": 1798761600000,
+          "Africa/Freetown": 1798761600000,
+          "Africa/Gaborone": 1798754400000,
+          "Africa/Harare": 1798754400000,
+          "Africa/Johannesburg": 1798754400000,
+          "Africa/Juba": 1798754400000,
+          "Africa/Kampala": 1798750800000,
+          "Africa/Khartoum": 1798754400000,
+          "Africa/Kigali": 1798754400000,
+          "Africa/Kinshasa": 1798758000000,
+          "Africa/Lagos": 1798758000000,
+          "Africa/Libreville": 1798758000000,
+          "Africa/Lome": 1798761600000,
+          "Africa/Luanda": 1798758000000,
+          "Africa/Lubumbashi": 1798754400000,
+          "Africa/Lusaka": 1798754400000,
+          "Africa/Malabo": 1798758000000,
+          "Africa/Maputo": 1798754400000,
+          "Africa/Maseru": 1798754400000,
+          "Africa/Mbabane": 1798754400000,
+          "Africa/Mogadishu": 1798750800000,
+          "Africa/Monrovia": 1798761600000,
+          "Africa/Nairobi": 1798750800000,
+          "Africa/Ndjamena": 1798758000000,
+          "Africa/Niamey": 1798758000000,
+          "Africa/Nouakchott": 1798761600000,
+          "Africa/Ouagadougou": 1798761600000,
+          "Africa/Porto-Novo": 1798758000000,
+          "Africa/Sao_Tome": 1798761600000,
+          "Africa/Tripoli": 1798754400000,
+          "Africa/Tunis": 1798758000000,
+          "Africa/Windhoek": 1798754400000
+        }.get(timezone, 0) :
+        timezone.matches('^America/[A-F].*') ? {
+          "America/Adak": 1798797600000,
+          "America/Anchorage": 1798794000000,
+          "America/Anguilla": 1798776000000,
+          "America/Antigua": 1798776000000,
+          "America/Araguaina": 1798772400000,
+          "America/Argentina/La_Rioja": 1798772400000,
+          "America/Argentina/Rio_Gallegos": 1798772400000,
+          "America/Argentina/Salta": 1798772400000,
+          "America/Argentina/San_Juan": 1798772400000,
+          "America/Argentina/San_Luis": 1798772400000,
+          "America/Argentina/Tucuman": 1798772400000,
+          "America/Argentina/Ushuaia": 1798772400000,
+          "America/Aruba": 1798776000000,
+          "America/Asuncion": 1798772400000,
+          "America/Bahia": 1798772400000,
+          "America/Bahia_Banderas": 1798783200000,
+          "America/Barbados": 1798776000000,
+          "America/Belem": 1798772400000,
+          "America/Belize": 1798783200000,
+          "America/Blanc-Sablon": 1798776000000,
+          "America/Boa_Vista": 1798776000000,
+          "America/Bogota": 1798779600000,
+          "America/Boise": 1798786800000,
+          "America/Buenos_Aires": 1798772400000,
+          "America/Cambridge_Bay": 1798786800000,
+          "America/Campo_Grande": 1798776000000,
+          "America/Cancun": 1798779600000,
+          "America/Caracas": 1798776000000,
+          "America/Catamarca": 1798772400000,
+          "America/Cayenne": 1798772400000,
+          "America/Cayman": 1798779600000,
+          "America/Chicago": 1798783200000,
+          "America/Chihuahua": 1798783200000,
+          "America/Ciudad_Juarez": 1798786800000,
+          "America/Coral_Harbour": 1798779600000,
+          "America/Cordoba": 1798772400000,
+          "America/Costa_Rica": 1798783200000,
+          "America/Coyhaique": 1798772400000,
+          "America/Creston": 1798786800000,
+          "America/Cuiaba": 1798776000000,
+          "America/Curacao": 1798776000000,
+          "America/Danmarkshavn": 1798761600000,
+          "America/Dawson": 1798786800000,
+          "America/Dawson_Creek": 1798786800000,
+          "America/Denver": 1798786800000,
+          "America/Detroit": 1798779600000,
+          "America/Dominica": 1798776000000,
+          "America/Edmonton": 1798783200000,
+          "America/Eirunepe": 1798779600000,
+          "America/El_Salvador": 1798783200000,
+          "America/Fort_Nelson": 1798786800000,
+          "America/Fortaleza": 1798772400000
+        }.get(timezone, 0) :
+        timezone.matches('^America/[G-M].*') ? {
+          "America/Glace_Bay": 1798776000000,
+          "America/Godthab": 1798768800000,
+          "America/Goose_Bay": 1798776000000,
+          "America/Grand_Turk": 1798779600000,
+          "America/Grenada": 1798776000000,
+          "America/Guadeloupe": 1798776000000,
+          "America/Guatemala": 1798783200000,
+          "America/Guayaquil": 1798779600000,
+          "America/Guyana": 1798776000000,
+          "America/Halifax": 1798776000000,
+          "America/Havana": 1798779600000,
+          "America/Hermosillo": 1798786800000,
+          "America/Indiana/Knox": 1798783200000,
+          "America/Indiana/Marengo": 1798779600000,
+          "America/Indiana/Petersburg": 1798779600000,
+          "America/Indiana/Tell_City": 1798783200000,
+          "America/Indiana/Vevay": 1798779600000,
+          "America/Indiana/Vincennes": 1798779600000,
+          "America/Indiana/Winamac": 1798779600000,
+          "America/Indianapolis": 1798779600000,
+          "America/Inuvik": 1798783200000,
+          "America/Iqaluit": 1798779600000,
+          "America/Jamaica": 1798779600000,
+          "America/Jujuy": 1798772400000,
+          "America/Juneau": 1798794000000,
+          "America/Kentucky/Monticello": 1798779600000,
+          "America/Kralendijk": 1798776000000,
+          "America/La_Paz": 1798776000000,
+          "America/Lima": 1798779600000,
+          "America/Los_Angeles": 1798790400000,
+          "America/Louisville": 1798779600000,
+          "America/Lower_Princes": 1798776000000,
+          "America/Maceio": 1798772400000,
+          "America/Managua": 1798783200000,
+          "America/Manaus": 1798776000000,
+          "America/Marigot": 1798776000000,
+          "America/Martinique": 1798776000000,
+          "America/Matamoros": 1798783200000,
+          "America/Mazatlan": 1798786800000,
+          "America/Mendoza": 1798772400000,
+          "America/Menominee": 1798783200000,
+          "America/Merida": 1798783200000,
+          "America/Metlakatla": 1798794000000,
+          "America/Mexico_City": 1798783200000,
+          "America/Miquelon": 1798772400000,
+          "America/Moncton": 1798776000000,
+          "America/Monterrey": 1798783200000,
+          "America/Montevideo": 1798772400000,
+          "America/Montserrat": 1798776000000
+        }.get(timezone, 0) :
+        timezone.matches('^America/[N-S].*') ? {
+          "America/Nassau": 1798779600000,
+          "America/New_York": 1798779600000,
+          "America/Nome": 1798794000000,
+          "America/Noronha": 1798768800000,
+          "America/North_Dakota/Beulah": 1798783200000,
+          "America/North_Dakota/Center": 1798783200000,
+          "America/North_Dakota/New_Salem": 1798783200000,
+          "America/Ojinaga": 1798783200000,
+          "America/Panama": 1798779600000,
+          "America/Paramaribo": 1798772400000,
+          "America/Phoenix": 1798786800000,
+          "America/Port-au-Prince": 1798779600000,
+          "America/Port_of_Spain": 1798776000000,
+          "America/Porto_Velho": 1798776000000,
+          "America/Puerto_Rico": 1798776000000,
+          "America/Punta_Arenas": 1798772400000,
+          "America/Rankin_Inlet": 1798783200000,
+          "America/Recife": 1798772400000,
+          "America/Regina": 1798783200000,
+          "America/Resolute": 1798783200000,
+          "America/Rio_Branco": 1798779600000,
+          "America/Santarem": 1798772400000,
+          "America/Santiago": 1798772400000,
+          "America/Santo_Domingo": 1798776000000,
+          "America/Sao_Paulo": 1798772400000,
+          "America/Scoresbysund": 1798768800000,
+          "America/Sitka": 1798794000000,
+          "America/St_Barthelemy": 1798776000000,
+          "America/St_Johns": 1798774200000,
+          "America/St_Kitts": 1798776000000,
+          "America/St_Lucia": 1798776000000,
+          "America/St_Thomas": 1798776000000,
+          "America/St_Vincent": 1798776000000,
+          "America/Swift_Current": 1798783200000
+        }.get(timezone, 0) :
+        timezone.matches('^America/[T-Z].*') ? {
+          "America/Tegucigalpa": 1798783200000,
+          "America/Thule": 1798776000000,
+          "America/Tijuana": 1798790400000,
+          "America/Toronto": 1798779600000,
+          "America/Tortola": 1798776000000,
+          "America/Vancouver": 1798786800000,
+          "America/Whitehorse": 1798786800000,
+          "America/Winnipeg": 1798779600000,
+          "America/Yakutat": 1798794000000
+        }.get(timezone, 0) :
+        region == "Antarctica" ? {
+          "Antarctica/Casey": 1798732800000,
+          "Antarctica/Davis": 1798736400000,
+          "Antarctica/DumontDUrville": 1798725600000,
+          "Antarctica/Macquarie": 1798722000000,
+          "Antarctica/Mawson": 1798743600000,
+          "Antarctica/McMurdo": 1798714800000,
+          "Antarctica/Palmer": 1798772400000,
+          "Antarctica/Rothera": 1798772400000,
+          "Antarctica/Syowa": 1798750800000,
+          "Antarctica/Troll": 1798761600000,
+          "Antarctica/Vostok": 1798743600000
+        }.get(timezone, 0) :
+        region == "Arctic" ? {
+          "Arctic/Longyearbyen": 1798758000000
+        }.get(timezone, 0) :
+        timezone.matches('^Asia/[A-F].*') ? {
+          "Asia/Aden": 1798750800000,
+          "Asia/Almaty": 1798743600000,
+          "Asia/Amman": 1798750800000,
+          "Asia/Anadyr": 1798718400000,
+          "Asia/Aqtau": 1798743600000,
+          "Asia/Aqtobe": 1798743600000,
+          "Asia/Ashgabat": 1798743600000,
+          "Asia/Atyrau": 1798743600000,
+          "Asia/Baghdad": 1798750800000,
+          "Asia/Bahrain": 1798750800000,
+          "Asia/Baku": 1798747200000,
+          "Asia/Bangkok": 1798736400000,
+          "Asia/Barnaul": 1798736400000,
+          "Asia/Beirut": 1798754400000,
+          "Asia/Bishkek": 1798740000000,
+          "Asia/Brunei": 1798732800000,
+          "Asia/Calcutta": 1798741800000,
+          "Asia/Chita": 1798729200000,
+          "Asia/Colombo": 1798741800000,
+          "Asia/Damascus": 1798750800000,
+          "Asia/Dhaka": 1798740000000,
+          "Asia/Dili": 1798729200000,
+          "Asia/Dubai": 1798747200000,
+          "Asia/Dushanbe": 1798743600000,
+          "Asia/Famagusta": 1798754400000
+        }.get(timezone, 0) :
+        timezone.matches('^Asia/[G-M].*') ? {
+          "Asia/Gaza": 1798754400000,
+          "Asia/Hebron": 1798754400000,
+          "Asia/Hong_Kong": 1798732800000,
+          "Asia/Hovd": 1798736400000,
+          "Asia/Irkutsk": 1798732800000,
+          "Asia/Jakarta": 1798736400000,
+          "Asia/Jayapura": 1798729200000,
+          "Asia/Jerusalem": 1798754400000,
+          "Asia/Kabul": 1798745400000,
+          "Asia/Kamchatka": 1798718400000,
+          "Asia/Karachi": 1798743600000,
+          "Asia/Kathmandu": 1798740900000,
+          "Asia/Katmandu": 1798740900000,
+          "Asia/Khandyga": 1798729200000,
+          "Asia/Kolkata": 1798741800000,
+          "Asia/Krasnoyarsk": 1798736400000,
+          "Asia/Kuala_Lumpur": 1798732800000,
+          "Asia/Kuching": 1798732800000,
+          "Asia/Kuwait": 1798750800000,
+          "Asia/Macau": 1798732800000,
+          "Asia/Magadan": 1798722000000,
+          "Asia/Makassar": 1798732800000,
+          "Asia/Manila": 1798732800000,
+          "Asia/Muscat": 1798747200000
+        }.get(timezone, 0) :
+        timezone.matches('^Asia/[N-S].*') ? {
+          "Asia/Nicosia": 1798754400000,
+          "Asia/Novokuznetsk": 1798736400000,
+          "Asia/Novosibirsk": 1798736400000,
+          "Asia/Omsk": 1798740000000,
+          "Asia/Oral": 1798743600000,
+          "Asia/Phnom_Penh": 1798736400000,
+          "Asia/Pontianak": 1798736400000,
+          "Asia/Pyongyang": 1798729200000,
+          "Asia/Qatar": 1798750800000,
+          "Asia/Qostanay": 1798743600000,
+          "Asia/Qyzylorda": 1798743600000,
+          "Asia/Rangoon": 1798738200000,
+          "Asia/Riyadh": 1798750800000,
+          "Asia/Saigon": 1798736400000,
+          "Asia/Sakhalin": 1798722000000,
+          "Asia/Samarkand": 1798743600000,
+          "Asia/Seoul": 1798729200000,
+          "Asia/Shanghai": 1798732800000,
+          "Asia/Singapore": 1798732800000,
+          "Asia/Srednekolymsk": 1798722000000
+        }.get(timezone, 0) :
+        timezone.matches('^Asia/[T-Z].*') ? {
+          "Asia/Taipei": 1798732800000,
+          "Asia/Tashkent": 1798743600000,
+          "Asia/Tbilisi": 1798747200000,
+          "Asia/Tehran": 1798749000000,
+          "Asia/Thimphu": 1798740000000,
+          "Asia/Tokyo": 1798729200000,
+          "Asia/Tomsk": 1798736400000,
+          "Asia/Ulaanbaatar": 1798732800000,
+          "Asia/Urumqi": 1798740000000,
+          "Asia/Ust-Nera": 1798725600000,
+          "Asia/Vientiane": 1798736400000,
+          "Asia/Vladivostok": 1798725600000,
+          "Asia/Yakutsk": 1798729200000,
+          "Asia/Yekaterinburg": 1798743600000,
+          "Asia/Yerevan": 1798747200000
+        }.get(timezone, 0) :
+        region == "Atlantic" ? {
+          "Atlantic/Azores": 1798765200000,
+          "Atlantic/Bermuda": 1798776000000,
+          "Atlantic/Canary": 1798761600000,
+          "Atlantic/Cape_Verde": 1798765200000,
+          "Atlantic/Faeroe": 1798761600000,
+          "Atlantic/Madeira": 1798761600000,
+          "Atlantic/Reykjavik": 1798761600000,
+          "Atlantic/South_Georgia": 1798768800000,
+          "Atlantic/St_Helena": 1798761600000,
+          "Atlantic/Stanley": 1798772400000
+        }.get(timezone, 0) :
+        region == "Australia" ? {
+          "Australia/Adelaide": 1798723800000,
+          "Australia/Brisbane": 1798725600000,
+          "Australia/Broken_Hill": 1798723800000,
+          "Australia/Darwin": 1798727400000,
+          "Australia/Eucla": 1798730100000,
+          "Australia/Hobart": 1798722000000,
+          "Australia/Lindeman": 1798725600000,
+          "Australia/Lord_Howe": 1798722000000,
+          "Australia/Melbourne": 1798722000000,
+          "Australia/Perth": 1798732800000,
+          "Australia/Sydney": 1798722000000
+        }.get(timezone, 0) :
+        region == "Europe" ? {
+          "Europe/Amsterdam": 1798758000000,
+          "Europe/Andorra": 1798758000000,
+          "Europe/Astrakhan": 1798747200000,
+          "Europe/Athens": 1798754400000,
+          "Europe/Belgrade": 1798758000000,
+          "Europe/Berlin": 1798758000000,
+          "Europe/Bratislava": 1798758000000,
+          "Europe/Brussels": 1798758000000,
+          "Europe/Bucharest": 1798754400000,
+          "Europe/Budapest": 1798758000000,
+          "Europe/Busingen": 1798758000000,
+          "Europe/Chisinau": 1798754400000,
+          "Europe/Copenhagen": 1798758000000,
+          "Europe/Dublin": 1798761600000,
+          "Europe/Gibraltar": 1798758000000,
+          "Europe/Guernsey": 1798761600000,
+          "Europe/Helsinki": 1798754400000,
+          "Europe/Isle_of_Man": 1798761600000,
+          "Europe/Istanbul": 1798750800000,
+          "Europe/Jersey": 1798761600000,
+          "Europe/Kaliningrad": 1798754400000,
+          "Europe/Kiev": 1798754400000,
+          "Europe/Kirov": 1798750800000,
+          "Europe/Lisbon": 1798761600000,
+          "Europe/Ljubljana": 1798758000000,
+          "Europe/London": 1798761600000,
+          "Europe/Luxembourg": 1798758000000,
+          "Europe/Madrid": 1798758000000,
+          "Europe/Malta": 1798758000000,
+          "Europe/Mariehamn": 1798754400000,
+          "Europe/Minsk": 1798750800000,
+          "Europe/Monaco": 1798758000000,
+          "Europe/Moscow": 1798750800000,
+          "Europe/Oslo": 1798758000000,
+          "Europe/Paris": 1798758000000,
+          "Europe/Podgorica": 1798758000000,
+          "Europe/Prague": 1798758000000,
+          "Europe/Riga": 1798754400000,
+          "Europe/Rome": 1798758000000,
+          "Europe/Samara": 1798747200000,
+          "Europe/San_Marino": 1798758000000,
+          "Europe/Sarajevo": 1798758000000,
+          "Europe/Saratov": 1798747200000,
+          "Europe/Simferopol": 1798750800000,
+          "Europe/Skopje": 1798758000000,
+          "Europe/Sofia": 1798754400000,
+          "Europe/Stockholm": 1798758000000,
+          "Europe/Tallinn": 1798754400000,
+          "Europe/Tirane": 1798758000000,
+          "Europe/Ulyanovsk": 1798747200000,
+          "Europe/Vaduz": 1798758000000,
+          "Europe/Vatican": 1798758000000,
+          "Europe/Vienna": 1798758000000,
+          "Europe/Vilnius": 1798754400000,
+          "Europe/Volgograd": 1798750800000,
+          "Europe/Warsaw": 1798758000000,
+          "Europe/Zagreb": 1798758000000,
+          "Europe/Zurich": 1798758000000
+        }.get(timezone, 0) :
+        region == "Indian" ? {
+          "Indian/Antananarivo": 1798750800000,
+          "Indian/Chagos": 1798740000000,
+          "Indian/Christmas": 1798736400000,
+          "Indian/Cocos": 1798738200000,
+          "Indian/Comoro": 1798750800000,
+          "Indian/Kerguelen": 1798743600000,
+          "Indian/Mahe": 1798747200000,
+          "Indian/Maldives": 1798743600000,
+          "Indian/Mauritius": 1798747200000,
+          "Indian/Mayotte": 1798750800000,
+          "Indian/Reunion": 1798747200000
+        }.get(timezone, 0) :
+        region == "Pacific" ? {
+          "Pacific/Apia": 1798714800000,
+          "Pacific/Auckland": 1798714800000,
+          "Pacific/Bougainville": 1798722000000,
+          "Pacific/Chatham": 1798712100000,
+          "Pacific/Easter": 1798779600000,
+          "Pacific/Efate": 1798722000000,
+          "Pacific/Enderbury": 1798714800000,
+          "Pacific/Fakaofo": 1798714800000,
+          "Pacific/Fiji": 1798718400000,
+          "Pacific/Funafuti": 1798718400000,
+          "Pacific/Galapagos": 1798783200000,
+          "Pacific/Gambier": 1798794000000,
+          "Pacific/Guadalcanal": 1798722000000,
+          "Pacific/Guam": 1798725600000,
+          "Pacific/Honolulu": 1798797600000,
+          "Pacific/Kiritimati": 1798711200000,
+          "Pacific/Kosrae": 1798722000000,
+          "Pacific/Kwajalein": 1798718400000,
+          "Pacific/Majuro": 1798718400000,
+          "Pacific/Marquesas": 1798795800000,
+          "Pacific/Midway": 1798801200000,
+          "Pacific/Nauru": 1798718400000,
+          "Pacific/Niue": 1798801200000,
+          "Pacific/Norfolk": 1798718400000,
+          "Pacific/Noumea": 1798722000000,
+          "Pacific/Pago_Pago": 1798801200000,
+          "Pacific/Palau": 1798729200000,
+          "Pacific/Pitcairn": 1798790400000,
+          "Pacific/Ponape": 1798722000000,
+          "Pacific/Port_Moresby": 1798725600000,
+          "Pacific/Rarotonga": 1798797600000,
+          "Pacific/Saipan": 1798725600000,
+          "Pacific/Tahiti": 1798797600000,
+          "Pacific/Tarawa": 1798718400000,
+          "Pacific/Tongatapu": 1798714800000,
+          "Pacific/Truk": 1798725600000,
+          "Pacific/Wake": 1798718400000,
+          "Pacific/Wallis": 1798718400000
+        }.get(timezone, 0) :
+        {
+          "UTC": 1798761600000
+        }.get(timezone, 0);
+    }
+    function validUnlock(timezone, unlockAt) {
+      // UTC instants for the 2027 event. The browser cannot set an earlier unlock.
+      let millis = unlockMillis(timezone);
+      return millis > 0 && unlockAt == timestamp.value(millis);
+    }
+    function validProfileShape(uid, data) {
+      return fields(data, ['id', 'slug', 'display_name', 'timezone', 'unlock_at',
+          'backdrop_theme', 'fridge_color', 'magnets', 'created_at']) &&
+        data.id == uid && data.slug is string && data.slug.matches('^[a-z0-9_-]{3,24}$') &&
+        text(data.display_name, 40) && data.timezone is string &&
+        data.backdrop_theme in ['snowy-night', 'cozy-cabin', 'aurora', 'candy-cane'] &&
+        data.fridge_color in ['mint-pastel', 'cherry-red', 'buttercream', 'sky-blue', 'lavender', 'midnight'];
+    }
+    function ownsSlugAfter(uid, slug) {
+      return getAfter(slugPath(slugKey(slug))).data.id == uid;
+    }
+    function editProfile(uid, before, after) {
+      return validProfileShape(uid, after) && after.created_at == before.created_at &&
+        ((after.timezone == before.timezone && after.unlock_at == before.unlock_at) ||
+          validUnlock(after.timezone, after.unlock_at)) &&
+        (after.magnets == before.magnets || validMagnets(after.magnets)) &&
+        (after.slug == before.slug ||
+          (ownsSlugAfter(uid, after.slug) && !existsAfter(slugPath(slugKey(before.slug)))));
+    }
+    function removeProfile(uid, before, after) {
+      return after == {'deleted': true} &&
+        !existsAfter(slugPath(slugKey(before.slug))) &&
+        !existsAfter(boardPath(uid)) && !existsAfter(secretPath(uid));
+    }
+
+    match /profiles/{uid} {
+      allow get: if true;
+      allow create: if owner(uid) && validProfileShape(uid, request.resource.data) &&
+        validUnlock(request.resource.data.timezone, request.resource.data.unlock_at) &&
+        request.resource.data.magnets == '' &&
+        request.resource.data.created_at == request.time &&
+        ownsSlugAfter(uid, request.resource.data.slug) &&
+        getAfter(boardPath(uid)).data == {'notes': {}, 'last_id': ''} &&
+        getAfter(secretPath(uid)).data == {'bodies': {}};
+      allow update: if owner(uid) && !resource.data.get('deleted', false) &&
+        (removeProfile(uid, resource.data, request.resource.data) ||
+          editProfile(uid, resource.data, request.resource.data));
+    }
+
+    match /friends/{uid} {
+      allow get, delete: if owner(uid);
+      allow create, update: if owner(uid) &&
+        (!exists(profilePath(uid)) || active(uid)) &&
+        fields(request.resource.data, ['ids']) && request.resource.data.ids is string &&
+        request.resource.data.ids.matches('^([A-Za-z0-9_-]{1,128}([|][A-Za-z0-9_-]{1,128}){0,7})?$');
+    }
+
+    match /slugs/{slug} {
+      allow get: if true;
+      allow create: if request.auth != null && request.resource.data == {'id': request.auth.uid} &&
+        slugKey(getAfter(profilePath(request.auth.uid)).data.slug) == slug;
+      allow delete: if owner(resource.data.id) &&
+        (deleting(resource.data.id) || slugKey(getAfter(profilePath(resource.data.id)).data.slug) != slug);
+    }
+
+    function validNote(note) {
+      return note is map &&
+        fields(note, ['author_name', 'body', 'note_color', 'is_self', 'rotation', 'x_pct', 'y_pct', 'created_at']) &&
+        text(note.author_name, 40) && note.is_self is bool &&
+        note.note_color in ['#FFF59D', '#FFC9D8', '#C8F2DC', '#C9E3FF', '#FFD8B5', '#E5D4FF'] &&
+        numberIn(note.rotation, -4, 4) && numberIn(note.x_pct, 0, 100) &&
+        numberIn(note.y_pct, 0, 1100);
+    }
+
+    function addNote(uid, key, note, before, after) {
+      return before.size() < 120 && after.size() == before.size() + 1 && !(key in before) &&
+        note.created_at == request.time &&
+        ((note.is_self && owner(uid) && text(note.body, 280)) ||
+          (!note.is_self && note.body == null && key in getAfter(secretPath(uid)).data.bodies));
+    }
+    function editNote(uid, key, note, before, after) {
+      return owner(uid) && key in before && after.size() == before.size() &&
+        before[key].is_self && note.is_self && text(note.body, 280) &&
+        note.diff(before[key]).affectedKeys().hasOnly(['author_name', 'body', 'note_color']);
+    }
+    function boardChange(uid, before, after) {
+      let key = after.last_id;
+      let note = after.notes[key];
+      return fields(after, ['last_id', 'notes']) && key.matches('^[a-zA-Z0-9]{20}$') &&
+        after.notes.diff(before.notes).affectedKeys().hasOnly([key]) && validNote(note) &&
+        (addNote(uid, key, note, before.notes, after.notes) ||
+          editNote(uid, key, note, before.notes, after.notes));
+    }
+
+    match /boards/{uid} {
+      allow get: if active(uid);
+      allow create: if owner(uid) && !exists(profilePath(uid)) && getAfter(profilePath(uid)).data.id == uid &&
+        request.resource.data == {'notes': {}, 'last_id': ''};
+      allow update: if active(uid) && boardChange(uid, resource.data, request.resource.data);
+      allow delete: if deleting(uid);
+    }
+
+    function addSecret(uid, before, after) {
+      let board = getAfter(boardPath(uid)).data;
+      let key = board.last_id;
+      return fields(after, ['bodies']) &&
+        !(key in get(boardPath(uid)).data.notes) &&
+        board.notes[key].is_self == false && !(key in before.bodies) &&
+        after.bodies.diff(before.bodies).affectedKeys().hasOnly([key]) &&
+        text(after.bodies[key], 280);
+    }
+
+    match /secrets/{uid} {
+      allow get: if active(uid) && request.time >= get(profilePath(uid)).data.unlock_at;
+      allow create: if owner(uid) && !exists(profilePath(uid)) && getAfter(profilePath(uid)).data.id == uid &&
+        request.resource.data == {'bodies': {}};
+      allow update: if active(uid) && addSecret(uid, resource.data, request.resource.data);
+      allow delete: if deleting(uid);
+    }
+  }
+}
